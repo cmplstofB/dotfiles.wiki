@@ -1,5 +1,45 @@
 = 雑題
 
+[[find_and_write]]
+===== 条件に当て嵌まる譜類を一括で上書き
+
+[source,sh]
+----
+<<'.' cat |
+書き込む内容
+.
+find . <条件> \
+       -exec sh -c 'cat |> "$1"' \
+             sh \{\} \;
+# 例
+find . -path './[[:alnum:]]*/style.css' \
+       -exec sh -c 'echo '"'"'@import url("../style.css");'"'"' >| "$1"' \
+             sh \{\} \;
+----
+
+[[find_falthy_file]]
+===== 命令に失敗した譜類のみ表示
+[source,sh]
+----
+find . -type f \
+     \! \( -exec sh -c '命令 "$1" > /dev/null 2>&1' \
+                 sh \{\} \; \) \
+       -print
+----
+
+[[show_large_size]]
+===== 容量の大きな譜類を昇順に
+
+[source,sh]
+----
+find / -type f -size +$((65536 * 1024))c \
+       -exec du -k \{} \; 2> /dev/null |
+sort -k 1,1nr
+----
+
+[[detect_firefox_profile_path]]
+===== Firefoxの個人管理譜判定
+
 [source,sh]
 ----
 < ~/.mozilla/firefox/profiles.ini \
