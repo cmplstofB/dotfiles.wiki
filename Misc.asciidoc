@@ -72,3 +72,19 @@ b s2
 b s
 }'
 ----
+
+[[for_loop__omit_in_word]]
+===== for繰返の`in`語を省略すると位置仮引数と等価
+[source,sh]
+----
+for args; do
+...
+done
+# <==>
+for args in "$@"; do
+...
+done
+----
+
+出典: 『Open Group基底仕様』7号, 2018年版「仕類および用類」篇，2節「仕類命令言語」2.9.4「複合命令」の「
+https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_04_03[for繰返]」。
