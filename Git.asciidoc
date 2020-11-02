@@ -1,0 +1,9 @@
+= Git関連
+
+`git showbranch`と打つと`(<岐名>)`と表示されるように。
+そしてgit管理台録以外でも異了しないように。
+[source,ini]
+----
+[alias]
+showbranch = !git branch --format='(%(refname:short))' 2> /dev/null || :
+----
