@@ -7,3 +7,5 @@
 [alias]
 showbranch = !git branch --format='(%(refname:short))' 2> /dev/null || :
 ----
+
+https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases
