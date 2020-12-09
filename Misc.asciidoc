@@ -88,3 +88,11 @@ done
 
 出典: 『Open Group基底仕様』7号, 2018年版「仕類および用類」篇，2節「仕類命令言語」2.9.4「複合命令」の「
 https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_04_03[for繰返]」。
+
+==== 譜類数が少ないときに高速かつ変数不使用で各譜類に対して繰替処理
+[source,sh]
+----
+set -- *
+while [ $# -gt 0 ]; do ...; shift; done
+----
+接触元: https://mevius.5ch.net/test/read.cgi/tech/1606221440/316
