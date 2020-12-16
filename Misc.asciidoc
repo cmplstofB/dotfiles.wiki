@@ -96,3 +96,74 @@ set -- *
 while [ $# -gt 0 ]; do ...; shift; done
 ----
 接触元: https://mevius.5ch.net/test/read.cgi/tech/1606221440/316
+
+<<<
+（とりあえず）
+
+[[cut_field]]
+===== 欄の切出し
+
+[source,sh]
+----
+echo '"Field with Space" "Second Field"' |
+{ eval set -- "$(cat -)"; echo $1; }
+----
+
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/87
+
+[[refer_variable_in_subshell]]
+===== 副仕類中の変数値を読む
+
+**（未検証）**
+
+[source,sh]
+----
+i=0
+eval "$(
+cat /etc/hosts | {
+while read line; do
+	i=$((i+1))
+done
+set; })"
+----
+
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/70
+
+===== 変数の適用範囲問題を回避した論譜例
+
+[source,sh]
+----
+func() {
+set -- "$@" $(($#+2))
+
+while [ $# -gt 1 ]; do
+eval "echo \"$1 \$((\$$#-$#))\""
+shift
+done
+}
+
+func apple orange banana
+----
+
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/167
+
+eval set -- $(printf ' "$(printf "%%s" "$%d" | tr "[:lower:]" "[:upper:]")"' $(seq $#))
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/789
+
+[[assersion]]
+===== 表明
+
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/594
+
+
+===== 日時書式分割
+
+https://mevius.5ch.net/test/read.cgi/tech/1537584801/877
+
+
+===== 全譜に対する柄合致
+
+[source,sh]
+----
+echo .[!.]* [!.]*
+----
