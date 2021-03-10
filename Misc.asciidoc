@@ -134,12 +134,12 @@ https://mevius.5ch.net/test/read.cgi/tech/1537584801/70
 [source,sh]
 ----
 func() {
-set -- "$@" $(($#+2))
+	set -- "$@" $(($#+2))
 
-while [ $# -gt 1 ]; do
-eval "echo \"$1 \$((\$$#-$#))\""
-shift
-done
+	while [ $# -gt 1 ]; do
+		eval "echo \"$1 \$((\$$#-$#))\""
+		shift
+	done
 }
 
 func apple orange banana
@@ -147,8 +147,26 @@ func apple orange banana
 
 https://mevius.5ch.net/test/read.cgi/tech/1537584801/167
 
-eval set -- $(printf ' "$(printf "%%s" "$%d" | tr "[:lower:]" "[:upper:]")"' $(seq $#))
+[source,sh]
+----
+eval set -- \
+$(printf ' "$(printf "%%s" "$%d" | tr "[:lower:]" "[:upper:]")"' $(seq $#))
+----
 https://mevius.5ch.net/test/read.cgi/tech/1537584801/789
+
+[[execinpath]]
+===== `$PATH`環境変数に指定された台録を嘗めて実行可能譜を出力
+
+不具合あり: 台録を深く掘ってしまう。1階だけにとどめたい。
+[source,sh]
+----
+IFS=:; set -- $PATH
+while [ "$#" -gt 0 ]; do
+	test -d "$1" &&
+	find "$1" \( -type f -o -type l \) -perm -+x -exec 'basename' '{}' \;
+	shift
+done
+----
 
 [[assersion]]
 ===== 表明
