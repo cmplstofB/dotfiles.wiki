@@ -158,12 +158,14 @@ https://mevius.5ch.net/test/read.cgi/tech/1537584801/789
 ===== `$PATH`環境変数に指定された台録を嘗めて実行可能譜を出力
 
 不具合あり: 台録を深く掘ってしまう。1階だけにとどめたい。
+`-path`と`-prune`を組み合わせればどうだ
 [source,sh]
 ----
 IFS=:; set -- $PATH
 while [ "$#" -gt 0 ]; do
 	test -d "$1" &&
-	find "$1" \( -type f -o -type l \) -perm -+x -exec 'basename' '{}' \;
+	find "$1" -path "$1"'/*' -prune \( -type f -o -type l \) \
+	  -perm -+x -exec 'basename' '{}' \;
 	shift
 done
 ----
