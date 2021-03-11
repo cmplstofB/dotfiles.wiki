@@ -173,6 +173,25 @@ done
 
 https://mevius.5ch.net/test/read.cgi/tech/1537584801/594
 
+[[powershell-in-same-file]]
+===== PowerShellと共存
+
+[source,sh]
+----
+#!/bin/sh
+# -----BEGIN POSIX SH SCRIPT-----
+echo @'
+' > /dev/null
+echo "${0##*/}"
+exit $?
+# -----END POSIX SH SCRIPT-----
+'@ | Out-Null
+# -----BEGIN POWERSHELL SCRIPT-----
+$PSScriptRoot
+# -----END POWERSHELL SCRIPT-----
+----
+
+参考: https://www.cafe-encounter.net/p2513/bash-and-powershell-in-a-single-script-file
 
 ===== 日時書式分割
 
