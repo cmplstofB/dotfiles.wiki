@@ -158,7 +158,7 @@ https://mevius.5ch.net/test/read.cgi/tech/1537584801/789
 ===== `$PATH`環境変数に指定された台録を嘗めて実行可能譜を出力
 
 不具合あり: 台録を深く掘ってしまう。1階だけにとどめたい。
-`-path`と`-prune`を組み合わせればどうだ
+``-path``と``-prune``を組み合わせればどうだ（https://unix.stackexchange.com/a/275657/332399[参考]）
 [source,sh]
 ----
 IFS=:; set -- $PATH
