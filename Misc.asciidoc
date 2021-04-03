@@ -206,3 +206,18 @@ https://mevius.5ch.net/test/read.cgi/tech/1537584801/877
 ----
 echo .[!.]* [!.]*
 ----
+
+===== 変数が設定されているかの判定
+
+[source,sh]
+----
+${a+:} false # unset aされている状態に限り失敗，喩え空白（a=''）だったとしても設定されていれば成功。
+${a:+:} false # 上掲と異なり，空白の場合も失敗する。
+
+# if文で使うなら下掲の通り
+if ${a+:} false; then
+	echo OK
+else
+	echo NG
+fi
+----
