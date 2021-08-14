@@ -9,13 +9,17 @@
 書き込む内容
 .
 find . <条件> \
-       -exec sh -c 'cat |> "$1"' \
+    -exec sh -c 'cat |> "$1"' \
              sh \{\} \;
 # 例
 find . -path './[[:alnum:]]*/style.css' \
-       -exec sh -c 'echo '"'"'@import url("../style.css");'"'"' >| "$1"' \
+    -exec sh -c 'echo '"'"'@import url("../style.css");'"'"' >| "$1"' \
              sh \{\} \;
-find ./susv4-2018/ -name '*.htm?' -exec sh -c '(rm "$1" && sed -e "s/<html/& lang=\"en\"/1" > "$1") < "$1"' sh \{\} \;
+find ./susv4-2018/ -name '*.htm?' \
+    -exec sh -c '(rm "$1" &&
+      sed -e "s/<html/& lang=\"en\"/1"
+      > "$1") < "$1"' \
+          sh \{\} \;
 ----
 
 [[find_falthy_file]]
